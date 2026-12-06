@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTL04 · AI 产品 / 数据产品 作品集</title>
+<meta name="description" content="AI 产品与数据产品方向的作品集：智能取数平台 ChatBI、悦膳 AI 后厨品控、试用期成长管理系统、视嗅一体化消防预警、迅禾官网。">
+<meta property="og:title" content="TTL04 · AI 产品 / 数据产品 作品集">
+<meta property="og:description" content="五个完整落地的项目，从取数口径、评测集到上线部署。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0A0B0D;
+    --bg-soft:#101216;
+    --card:#12141A;
+    --line:#1F232B;
+    --line-soft:#171A20;
+    --text:#E9EDF2;
+    --text-2:#9AA3B2;
+    --text-3:#656D7C;
+    --accent:#6EA8FE;
+    --radius:16px;
+    --max:1060px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:120px 0 72px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-260px;left:50%;transform:translateX(-50%);
+    width:900px;height:600px;pointer-events:none;
+    background:radial-gradient(ellipse at center, rgba(110,168,254,.13), transparent 65%);
+  }
+  .hero .wrap{position:relative}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;letter-spacing:.18em;color:var(--text-2);
+    border:1px solid var(--line);border-radius:999px;padding:7px 16px;margin-bottom:34px;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  h1{
+    font-size:clamp(34px,5.4vw,58px);
+    line-height:1.22;font-weight:700;letter-spacing:-.02em;
+    margin-bottom:26px;
+  }
+  h1 em{font-style:normal;background:linear-gradient(96deg,#6EA8FE,#A78BFA 55%,#7DD3C0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:17px;color:var(--text-2);max-width:620px;line-height:1.85}
+  .stats{display:flex;gap:52px;margin-top:56px;padding-top:30px;border-top:1px solid var(--line-soft);flex-wrap:wrap}
+  .stats b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stats span{font-size:13px;color:var(--text-3);letter-spacing:.04em}
+
+  /* ---------- Section head ---------- */
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin:20px 0 34px}
+  .sec-head h2{font-size:15px;font-weight:600;letter-spacing:.16em;color:var(--text-2)}
+  .sec-head .rule{flex:1;height:1px;background:var(--line-soft)}
+
+  /* ---------- Work cards ---------- */
+  .works{display:flex;flex-direction:column;gap:22px;padding-bottom:110px}
+  .work{
+    display:grid;grid-template-columns:340px 1fr;gap:34px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;transition:border-color .25s ease, transform .25s ease, background .25s ease;
+  }
+  .work:hover{border-color:#2C323D;transform:translateY(-2px);background:#14171E}
+  .thumb{
+    position:relative;aspect-ratio:16/10;border-radius:11px;overflow:hidden;
+    background:var(--bg-soft);border:1px solid var(--line-soft);
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.02)}
+  .tile{
+    width:100%;height:100%;display:grid;place-items:center;position:relative;
+    font-weight:700;letter-spacing:.02em;
+  }
+  .tile span{font-size:30px;opacity:.9}
+  .tile::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size:14px 14px;
+  }
+  .t-chatbi{background:linear-gradient(140deg,#1B2740,#101B2E 60%,#0C1420);color:#8FB6FF}
+  .t-probation{background:linear-gradient(140deg,#2A2140,#1A1430 60%,#120E22);color:#B9A3FF}
+  .t-vision{background:linear-gradient(140deg,#13302C,#0E2422 60%,#091614);color:#7DD3C0}
+
+  .body{display:flex;flex-direction:column;justify-content:center;padding:8px 6px 8px 0}
+  .meta{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--text-3);letter-spacing:.05em;margin-bottom:12px}
+  .num{font-variant-numeric:tabular-nums;color:#3E4654;font-weight:600}
+  .work h3{font-size:21px;font-weight:650;letter-spacing:-.01em;margin-bottom:10px}
+  .work h3 a{transition:color .2s}
+  .work h3 a:hover{color:var(--accent)}
+  .desc{color:var(--text-2);font-size:14.5px;line-height:1.8;margin-bottom:14px}
+  .points{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+  .points li{position:relative;padding-left:16px;font-size:13.5px;color:#B6BFCC;line-height:1.65}
+  .points li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.35}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+  .tags span{
+    font-size:11.5px;color:var(--text-3);letter-spacing:.04em;
+    border:1px solid var(--line);border-radius:6px;padding:4px 9px;
+  }
+  .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:13px;font-weight:500;padding:9px 15px;border-radius:8px;
+    border:1px solid var(--line);color:#C8D1DE;
+    transition:background .2s,border-color .2s,color .2s;
+  }
+  .btn:hover{background:#1B2028;border-color:#333B47;color:#fff}
+  .btn.primary{background:#E9EDF2;border-color:#E9EDF2;color:#0A0B0D;font-weight:600}
+  .btn.primary:hover{background:#fff;border-color:#fff;color:#000}
+  .btn svg{width:13px;height:13px;flex:none;opacity:.85}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line-soft);padding:44px 0 60px;background:var(--bg-soft)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .foot .who{font-size:14px;color:var(--text-2)}
+  .foot .who b{color:var(--text);font-weight:600;letter-spacing:.02em}
+  .foot .who span{display:block;font-size:12.5px;color:var(--text-3);margin-top:6px}
+  .foot-links{display:flex;gap:22px;font-size:13.5px}
+  .foot-links a{color:var(--text-2);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+  .foot-links a:hover{color:var(--text);border-bottom-color:var(--text-3)}
+
+  @media (max-width:860px){
+    .hero{padding:80px 0 54px}
+    .stats{gap:34px;margin-top:40px}
+    .work{grid-template-columns:1fr;gap:20px;padding:18px}
+    .thumb{aspect-ratio:16/9}
+    .lead{font-size:15.5px}
+    .foot{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI 产品 · 数据产品</div>
+    <h1>把模糊的业务问题<br>做成<em>能跑起来</em>的产品</h1>
+    <p class="lead">
+      五个完整落地的项目：从口径梳理、评测集，到界面与部署。
+      每一个都能打开看、能读代码，也能在文档里找到它为什么这么设计。
+    </p>
+    <div class="stats">
+      <div><b>5</b><span>完整项目</span></div>
+      <div><b>3</b><span>在线演示</span></div>
+      <div><b>60</b><span>条取数评测集</span></div>
+      <div><b>2026</b><span>持续迭代</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="sec-head"><h2>作品</h2><div class="rule"></div></div>
+
+  <div class="works">
+
+    <!-- 01 ChatBI -->
+    <article class="work">
+      <div class="thumb">
+        <div class="tile t-chatbi"><span>NL2SQL</span></div>
+      </div>
+      <div class="body">
+        <div class="meta"><span class="num">01</span><span>制造企业物料域 · 产品负责人</span></div>
+        <h3><a href="https://github.com/TTL04/chatbi-nl2sql">ChatBI · 智能取数平台</a></h3>
+        <p class="desc">业务同事用一句自然语言问数：意图理解 → SQL 生成 → 数据库查询 → 结论解读，全链路打通。</p>
+        <ul class="points">
+          <li>梳理物料域 5 张表口径，把「这料还能撑几天」这类问题固化成可复用查询</li>
+          <li>60 条基线评测集，用命中率而不是「感觉准」判断每次迭代有没有用</li>
+          <li>取数与解读交给两个模型分工，避免同一个人既编 SQL 又给自己圆话</li>
+        </ul>
+        <div class="tags"><span>NL2SQL</span><span>MCP</span><span>DeepSeek</span><span>PostgreSQL</span><span>评测集</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://ttl04.github.io/chatbi-nl2sql/">在线演示</a>
+          <a class="btn" href="https://github.com/TTL04/chatbi-nl2sql">源码</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 悦膳 -->
+    <article class="work">
+      <div class="thumb"><img src="assets/yueshan.jpg" alt="悦膳 · AI 后厨品控" loading="lazy"></div>
+      <div class="body">
+        <div class="meta"><span class="num">02</span><span>NVIDIA DGX Spark 黑客松 · 产品 + 实现</span></div>
+        <h3><a href="https://github.com/TTL04/yueshan-ai">悦膳 · AI 后厨品控</a></h3>
+        <p class="desc">出菜实时质检、智能分流放行、一键生成经营日报与后厨整改卡，本地算力运行、数据不出网。</p>
+        <ul class="points">
+          <li>五道菜 good / bad / minor 三档视觉判定，给出可执行的分流动作</li>
+          <li>多智能体协作：质检、聚合、报告各管一段，由编排层串起来</li>
+          <li>十天从 0 到可演示，期间三次推倒重来的决策都写进了开发手记</li>
+        </ul>
+        <div class="tags"><span>多智能体</span><span>Streamlit</span><span>本地大模型</span><span>OpenCV</span></div>
+        <div class="links">
+          <a class="btn" href="https://github.com/TTL04/yueshan-ai">源码与文档</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 试用期 -->
+    <article class="work">
+      <div class="thumb">
+        <div class="tile t-probation"><span>HR × 成长</span></div>
+      </div>
+      <div class="body">
+        <div class="meta"><span class="num">03</span><span>内部业务系统 · 产品 + 全栈</span></div>
+        <h3><a href="https://github.com/TTL04/probation-growth-manager">试用期成长管理系统</a></h3>
+        <p class="desc">试用期目标、周报、带教评价、HR 后台与归档导出，把散在表格和微信里的流程收进一套系统。</p>
+        <ul class="points">
+          <li>员工 / 带教 / HR 三角色的权限与流转设计，避免「谁都能改」</li>
+          <li>日报、面谈记录按周期自动归档，期末一键导出交付包</li>
+          <li>六个迭代版本，从单页 HTML 原型一路走到可部署的系统</li>
+        </ul>
+        <div class="tags"><span>Node.js</span><span>Express</span><span>权限设计</span><span>归档导出</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://ttl04.github.io/probation-growth-manager/">在线演示</a>
+          <a class="btn" href="https://github.com/TTL04/probation-growth-manager">源码</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 视嗅 -->
+    <article class="work">
+      <div class="thumb">
+        <div class="tile t-vision"><span>告警 × 台账</span></div>
+      </div>
+      <div class="body">
+        <div class="meta"><span class="num">04</span><span>实习期间作品 · 数据与自动化</span></div>
+        <h3><a href="https://github.com/TTL04/fire-alert-monitoring">视嗅一体化 · 消防预警监测</a></h3>
+        <p class="desc">视觉识别与气味传感双路告警，把「逐条翻页、截图、抄进表格」的人工巡检变成自动生成的台账。</p>
+        <ul class="points">
+          <li>自动登录、按业务类别筛选、逐条截图留证并翻页采集</li>
+          <li>生成内嵌图片的 Excel 汇总表，接趋势分析输出验证结论</li>
+          <li>内部系统地址与账号全部走环境变量，公开版本已完成脱敏</li>
+        </ul>
+        <div class="tags"><span>Playwright</span><span>pandas</span><span>数据采集</span><span>脱敏</span></div>
+        <div class="links">
+          <a class="btn" href="https://github.com/TTL04/fire-alert-monitoring">源码</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 迅禾 -->
+    <article class="work">
+      <div class="thumb"><img src="assets/xunhe.jpg" alt="迅禾官网" loading="lazy"></div>
+      <div class="body">
+        <div class="meta"><span class="num">05</span><span>企业官网 · 完整交付</span></div>
+        <h3><a href="https://github.com/TTL04/xunhe-website">迅禾 · AI 原生企业服务商官网</a></h3>
+        <p class="desc">从需求、视觉到前端实现与部署上线的一次完整交付，含多语言内容结构与动效还原。</p>
+        <ul class="points">
+          <li>React + Vite + Tailwind 搭建多页路由与滚动动效</li>
+          <li>Express + Docker + Nginx 生产部署，含反向代理配置</li>
+          <li>首屏视频与 3D 视觉的加载性能取舍，移动端做了降级</li>
+        </ul>
+        <div class="tags"><span>React</span><span>Vite</span><span>Tailwind</span><span>Express</span><span>Docker</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://ttl04.github.io/xunhe-website/">在线演示</a>
+          <a class="btn" href="https://github.com/TTL04/xunhe-website">源码</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="who">
+      <b>TTL04</b>
+      <span>AI 产品 / 数据产品 · 作品持续更新</span>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/TTL04">GitHub</a>
+      <a href="https://github.com/TTL04?tab=repositories">全部仓库</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
