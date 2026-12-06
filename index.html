@@ -64,6 +64,28 @@
   .sec-head h2{font-size:15px;font-weight:600;letter-spacing:.16em;color:var(--text-2)}
   .sec-head .rule{flex:1;height:1px;background:var(--line-soft)}
 
+  /* ---------- Overview table ---------- */
+  .ov{width:100%;border-collapse:collapse;margin-bottom:52px;font-size:13.5px}
+  .ov th{
+    text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.12em;color:var(--text-3);
+    padding:0 14px 12px;border-bottom:1px solid var(--line);
+  }
+  .ov td{padding:15px 14px;border-bottom:1px solid var(--line-soft);vertical-align:middle;color:#C2CAD6}
+  .ov tr:last-child td{border-bottom:none}
+  .ov tr:hover td{background:#101318}
+  .ov td:first-child,.ov th:first-child{padding-left:0;width:38px}
+  .ov td:first-child{color:#3E4654;font-variant-numeric:tabular-nums;font-weight:600}
+  .ov .p{color:var(--text);font-weight:600}
+  .ov .p small{display:block;font-weight:400;color:var(--text-3);font-size:12px;margin-top:2px}
+  .ov .k{color:var(--text-2);font-size:12.5px}
+  .ov td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+  .ov .go{
+    font-size:12.5px;color:#0A0B0D;background:#DDE4EE;border-radius:6px;
+    padding:5px 11px;font-weight:600;transition:background .2s;
+  }
+  .ov .go:hover{background:#fff}
+  .ov .na{font-size:12.5px;color:var(--text-3)}
+
   /* ---------- Work cards ---------- */
   .works{display:flex;flex-direction:column;gap:22px;padding-bottom:110px}
   .work{
@@ -150,7 +172,7 @@
     </p>
     <div class="stats">
       <div><b>5</b><span>完整项目</span></div>
-      <div><b>4</b><span>在线演示</span></div>
+      <div><b>5</b><span>在线演示</span></div>
       <div><b>60</b><span>条取数评测集</span></div>
       <div><b>2026</b><span>持续迭代</span></div>
     </div>
@@ -158,6 +180,51 @@
 </header>
 
 <main class="wrap">
+  <div class="sec-head"><h2>总览</h2><div class="rule"></div></div>
+
+  <table class="ov">
+    <thead>
+      <tr><th>#</th><th>项目</th><th>我的角色</th><th>关键技术</th><th>演示</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01</td>
+        <td class="p">ChatBI · 智能取数平台<small>NL2SQL 自然语言取数</small></td>
+        <td>产品负责人</td>
+        <td class="k">NL2SQL · MCP · DeepSeek · PostgreSQL</td>
+        <td><a class="go" href="https://ttl04.github.io/chatbi-nl2sql/">打开</a></td>
+      </tr>
+      <tr>
+        <td>02</td>
+        <td class="p">悦膳 · AI 后厨品控<small>多智能体质检与经营日报</small></td>
+        <td>产品 + 实现</td>
+        <td class="k">多智能体 · Streamlit · 本地大模型 · OpenCV</td>
+        <td><a class="go" href="https://ttl04.github.io/yueshan-ai/demo/">打开</a></td>
+      </tr>
+      <tr>
+        <td>03</td>
+        <td class="p">试用期成长管理系统<small>目标 / 周报 / 评价 / HR 后台</small></td>
+        <td>产品 + 全栈</td>
+        <td class="k">Node.js · Express · 权限设计</td>
+        <td><a class="go" href="https://ttl04.github.io/probation-growth-manager/">打开</a></td>
+      </tr>
+      <tr>
+        <td>04</td>
+        <td class="p">视嗅一体化 · 消防预警<small>告警采集与台账自动化</small></td>
+        <td>数据与自动化</td>
+        <td class="k">Playwright · pandas · Excel 报告</td>
+        <td><a class="go" href="https://ttl04.github.io/fire-alert-monitoring/">打开</a></td>
+      </tr>
+      <tr>
+        <td>05</td>
+        <td class="p">迅禾官网<small>AI 原生企业服务商官网</small></td>
+        <td>前端交付</td>
+        <td class="k">React · Vite · Tailwind · Docker</td>
+        <td><a class="go" href="https://ttl04.github.io/xunhe-website/">打开</a></td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="sec-head"><h2>作品</h2><div class="rule"></div></div>
 
   <div class="works">
@@ -242,6 +309,7 @@
         </ul>
         <div class="tags"><span>Playwright</span><span>pandas</span><span>数据采集</span><span>脱敏</span></div>
         <div class="links">
+          <a class="btn primary" href="https://ttl04.github.io/fire-alert-monitoring/">在线演示</a>
           <a class="btn" href="https://github.com/TTL04/fire-alert-monitoring">源码</a>
         </div>
       </div>
